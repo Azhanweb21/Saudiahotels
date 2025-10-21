@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Saudia Holidays</title>
+  <style>
+
+
+
+    body {
+        
+      margin: 0;
+      font-family: 'Dosis', sans-serif;
+      background-color: #fff;
+      color: #111;
+    }
+
+    
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      background-color: #003580;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-left img {
+      width: 24px;
+      height: 24px;
+    }
+
+    .nav-left span {
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .nav-right {
+      display: flex;
+      gap: 10px;
+    }
+
+    .nav-right button {
+      background-color: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 20px;
+      color: white;
+      padding: 12px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .nav-right button:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* ===== FILTER SECTION ===== */
+    .filters {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 40px 20px;
+    }
+
+    .filter-box {
+      position: relative;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 15px 20px;
+      min-width: 250px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      background-color: #fff;
+    }
+
+    .filter-box span {
+      font-weight: bold;
+    }
+
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: 55px;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      z-index: 10;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .dropdown div {
+      padding: 10px 15px;
+      cursor: pointer;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .dropdown div:hover {
+      background-color: #f8f8f8;
+    }
+
+    /* ===== HOTEL SECTION ===== */
+     .hotel-section {
+      padding: 0 40px 60px;
+    }
+
+    .hotel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 30px;
+    }
+
+    .hotel-card {
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .hotel-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+    }
+
+    .hotel-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .hotel-card.big img {
+      height: 220px;
+    }
+
+    .hotel-card .content {
+      padding: 18px;
+    }
+
+    .hotel-card h3 {
+      margin: 0;
+      font-size: 22px;
+      color: #111;
+      font-weight: 900;
+    }
+
+    .hotel-card p {
+      margin: 5px 0 10px;
+      color: #444;
+      font-size: 17px;
+    }
+
+    .hotel-card .reviews {
+      color: #003b95;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .hotel-card .price {
+      font-weight: bold;
+      color: #0057b8;
+      font-size: 16px;
+    }
+
+    .hotel-card .offer-btn {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      background-color: #0057b8;
+      border: none;
+      color: white;
+      padding: 8px 16px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .hotel-card .offer-btn:hover {
+      background-color:#003b95;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 10px;
+      background: #f0f0f0;
+      color: #333;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .filters {
+        flex-direction: column;
+        align-items: center;
+      }
+      .hotel-section {
+        padding: 0 20px 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <div class="navbar">
+    <div class="nav-left">
+    
+      <span>✈️ Saudia Holidays</span>
+    </div>
+    <div class="nav-right">
+      <button>Why book with us</button>
+      <button>Contact</button>
+      <button>Help</button>
+    </div>
+  </div>
+
+  <!-- ===== FILTERS ===== -->
+  <div class="filters">
+    <div class="filter-box" onclick="toggleDropdown('destination')">
+      <span>Destination</span>
+      <small>▼</small>
+      <div class="dropdown" id="destination">
+        <div>Jeddah</div>
+        <div>Madina</div>
+        <div>Makkah</div>
+      </div>
+    </div>
+
+    <div class="filter-box" onclick="toggleDropdown('theme')">
+      <span>Theme</span>
+      <small>▼</small>
+      <div class="dropdown" id="theme">
+        <div>City Break (7)</div>
+        <div>Discovery (1)</div>
+        <div>Short Break (22)</div>
+        <div>Tour (5)</div>
+        <div>Umrah (31)</div>
+        <div>Umrah Plus (4)</div>
+      </div>
+    </div>
+
+    <div class="filter-box" onclick="toggleDropdown('month')">
+      <span>Month of departure</span>
+      <small>▼</small>
+      <div class="dropdown" id="month">
+        <div>October 2025 (32)</div>
+        <div>November 2025 (43)</div>
+        <div>December 2025 (44)</div>
+        <div>January 2026 (40)</div>
+        <div>February 2026 (39)</div>
+        <div>March 2026 (29)</div>
+        <div>April 2026 (26)</div>
+        <div>May 2026 (2)</div>
+        <div>June 2026 (2)</div>
+        <div>July 2026 (2)</div>
+        <div>August 2026 (1)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HOTELS ===== -->
+    <div class="hotel-section">
+    <div class="hotel-grid">
+      
+      <div class="hotel-card big">
+        <img src="https://images.pexels.com/photos/2895295/pexels-photo-2895295.jpeg" alt="">
+        <div class="content">
+          <h3>Makkah Clock Royal Tower, A Fairmont Hotel</h3>
+          <p>Overlooking the Holy Haram Mosque and the Kaaba, the Makkah Hotel is set in the heart of Makkah, Saudi Arabia.</p>
+          <div class="reviews">⭐ 95 reviews</div>
+          <p class="price">From SAR 2,299 pp</p>
+          <small>2 nights, flights included</small><br>
+          <span class="tag">Umrah</span>
+          <button onclick="window.location.href='dummy.html'"class="offer-btn">See offer</button>
+        </div>
+      </div>
+
+      <div class="hotel-card">
+        <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/110319044.jpg?k=932c1a742f57d5e94b544067b54757010a4102b5f654ec29cf1ab4f351504cf9&o=0" alt="">
+        <div class="content">
+          <h3>Saudi Arabia, Medina</h3>
+          <p>Saja Al Madinah 4★</p>
+          <div class="reviews">⭐ 168 reviews</div>
+          <p class="price">From SAR 1,829 pp</p>
+          <small>2 nights, flights included</small><br>
+          <span class="tag">Umrah</span>
+          <button class="offer-btn">See offer</button>
+        </div>
+      </div>
+
+      <div class="hotel-card">
+        <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/764178415.jpg?k=745afa69f00998ae55c4709946dbc34b03fc5b7bb9935be60afa3aab8cc4bee6&o=" alt="">
+        <div class="content">
+          <h3>Saudi Arabia, Medina</h3>
+          <p>Millennium Madinah Airport 5★</p>
+          <div class="reviews">⭐ 95 reviews</div>
+          <p class="price">From SAR 1,729 pp</p>
+          <small>2 nights, flights included</small><br>
+          <span class="tag">Umrah</span>
+          <button class="offer-btn">See offer</button>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+
+  <script>
+    function toggleDropdown(id) {
+      const dropdown = document.getElementById(id);
+      const all = document.querySelectorAll('.dropdown');
+      all.forEach(d => {
+        if (d !== dropdown) d.style.display = 'none';
+      });
+      dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+    }
+
+    window.onclick = function(e) {
+      if (!e.target.closest('.filter-box')) {
+        document.querySelectorAll('.dropdown').forEach(d => d.style.display = 'none');
+      }
+    };
+  </script>
+
+</body>
+</html>

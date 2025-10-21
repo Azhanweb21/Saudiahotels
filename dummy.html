@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Makkah Clock Royal Tower, A Fairmont Hotel</title>
+<style>
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+body {
+  background-color: #f5f5f5;
+  color: #222;
+}
+
+/* HEADER */
+header {
+  background-color: #003580;
+  color: #fff;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header h1 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+header .actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+header .actions button {
+  background: #fff;
+  color: #003580;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* MAIN CONTENT */
+main {
+  max-width: 1200px;
+  margin: 20px auto;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* GALLERY */
+.gallery {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: repeat(2, 200px);
+  gap: 5px;
+}
+.gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gallery img:first-child {
+  grid-row: 1 / 3;
+  border-radius: 8px 0 0 8px;
+}
+.gallery img {
+  border-radius: 4px;
+}
+
+/* HOTEL HEADER */
+.hotel-info {
+  padding: 20px;
+  border-bottom: 1px solid #ddd;
+}
+.hotel-info h2 {
+  font-size: 26px;
+  color: #003580;
+  margin-bottom: 8px;
+}
+.hotel-info .location {
+  color: #0071c2;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+.hotel-info .rating {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hotel-info .rating span {
+  background: #003580;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+/* ACTION BUTTONS */
+.actions-bar {
+  padding: 15px 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  border-bottom: 1px solid #ddd;
+}
+.actions-bar button {
+  border: 1px solid #0071c2;
+  background: #fff;
+  color: #0071c2;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+.actions-bar button:hover {
+  background: #0071c2;
+  color: #fff;
+}
+
+/* DESCRIPTION */
+.description {
+  padding: 20px;
+  line-height: 1.6;
+  color: #333;
+  border-bottom: 1px solid #ddd;
+}
+
+/* AVAILABILITY TABLE */
+.availability {
+  padding: 20px;
+}
+.availability h3 {
+  color: #003580;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+  font-size: 14px;
+}
+th {
+  background-color: #e6f0ff;
+  font-weight: 600;
+}
+td.price {
+  color: #0071c2;
+  font-weight: 700;
+}
+td button {
+  background: #0071c2;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+td button:hover {
+  background: #005bb5;
+}
+
+/* FACILITIES */
+.facilities {
+  padding: 20px;
+  border-top: 1px solid #ddd;
+}
+.facilities h3 {
+  color: #003580;
+  margin-bottom: 10px;
+}
+.facilities ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 5px;
+}
+.facilities li::before {
+  content: "✔️ ";
+  color: #0071c2;
+}
+
+/* REVIEWS */
+.reviews {
+  padding: 20px;
+  border-top: 1px solid #ddd;
+}
+.reviews h3 {
+  color: #003580;
+  margin-bottom: 10px;
+}
+.review {
+  background: #f9f9f9;
+  border-radius: 6px;
+  padding: 15px;
+  margin-bottom: 10px;
+}
+.review strong {
+  color: #0071c2;
+}
+
+/* FOOTER */
+footer {
+  background: #003580;
+  color: #fff;
+  padding: 20px;
+  text-align: center;
+  font-size: 14px;
+  margin-top: 30px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>✈️ Saudia Holidays</h1>
+  <div class="actions">
+    <button>List your property</button>
+    <button>Register</button>
+    <button>Sign in</button>
+  </div>
+</header>
+
+<main>
+  <!-- GALLERY -->
+  <div class="gallery">
+    <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/764178426.jpg?k=2a90a6ad1f8167cd8045a9e360c520148e91f5f0cad20b181300a709544fdb3c&o=" alt="">
+    <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/764178415.jpg?k=745afa69f00998ae55c4709946dbc34b03fc5b7bb9935be60afa3aab8cc4bee6&o=" alt="">
+    <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/764178416.jpg?k=424ea4b4872c23c1ac467f9155dca3a43c6722cfda23c3dbdbf95f8d41c9c2f6&o=" alt="">
+    <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/764178424.jpg?k=14575246da54d8aa175c7d2b2ae11a2a69d860e686af8a4fa58667435cf8ad30&o=" alt="">
+    <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/764178424.jpg?k=14575246da54d8aa175c7d2b2ae11a2a69d860e686af8a4fa58667435cf8ad30&o=" alt="">
+  </div>
+
+  <!-- HOTEL INFO -->
+  <div class="hotel-info">
+    <h2>Makkah Clock Royal Tower, A Fairmont Hotel</h2>
+    <div class="location">Abraj Al Bait Complex, Makkah, Saudi Arabia</div>
+    <div class="rating"><span>9.1</span> Superb · 12,345 reviews</div>
+  </div>
+
+  <!-- ACTION BAR -->
+  <div class="actions-bar">
+    <button>Share</button>
+    <button>Save</button>
+  </div>
+
+  <!-- DESCRIPTION -->
+  <div class="description">
+    <p>
+      Located just a few steps from Masjid al-Haram, the Makkah Clock Royal Tower
+      is a landmark hotel offering luxury accommodation with breathtaking views
+      of the Holy Kaaba. Featuring 9 restaurants, a modern fitness center, and
+      world-class amenities, it provides guests with an unforgettable stay in
+      the heart of Makkah.
+    </p>
+  </div>
+
+  <!-- AVAILABILITY TABLE -->
+  <div class="availability">
+    <h3>Availability</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Room Type</th>
+          <th>Guests</th>
+          <th>Today's Price</th>
+          <th>Your Choices</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Deluxe Twin Room - City View</td>
+          <td>2 adults</td>
+          <td class="price">$299</td>
+          <td><button class="book-btn">Book Now</button></td>
+
+
+        </tr>
+        <tr>
+          <td>Deluxe Double Room - Haram View</td>
+          <td>2 adults</td>
+          <td class="price">$349</td>
+          <td><button class="book-btn">Book Now</button></td>
+
+
+        </tr>
+        <tr>
+          <td>Executive Suite - Kaaba View</td>
+          <td>2 adults, 1 child</td>
+          <td class="price">$499</td>
+          <td><button class="book-btn">Book Now</button></td>
+
+
+        </tr>
+        <tr>
+          <td>Royal Suite - Two Bedrooms</td>
+          <td>4 adults</td>
+          <td class="price">$699</td>
+          <td><button class="book-btn">Book Now</button></td>
+
+        </tr>
+        <tr>
+          <td>Presidential Suite</td>
+          <td>4 adults, 2 children</td>
+          <td class="price">$899</td>
+          <td><button class="book-btn">Book Now</button></td>
+
+        </tr>
+        <tr>
+          <td>Standard Double Room</td>
+          <td>2 adults</td>
+          <td class="price">$249</td>
+          <td><button class="book-btn">Book Now</button></td>
+
+        </tr>
+        <tr>
+          <td>Family Room</td>
+          <td>3 adults, 1 child</td>
+          <td class="price">$399</td>
+          <td><button class="book-btn">Book Now</button></td>
+
+        </tr>
+        <tr>
+          <td>Honeymoon Suite</td>
+          <td>2 adults</td>
+          <td class="price">$549</td>
+         <td><button class="book-btn">Book Now</button></td>
+
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============ PAYMENT & CONFIRMATION SECTION ============ -->
+<section class="payment-section" id="paymentSection" style="display:none;">
+  <div class="payment-container">
+    <h2>Complete your booking</h2>
+    <div class="payment-layout">
+      
+      <!-- LEFT: FORM -->
+      <div class="payment-form">
+        <h3>Guest Details</h3>
+        <label>Full Name</label>
+        <input type="text" placeholder="John Doe">
+
+        <label>Email</label>
+        <input type="email" placeholder="johndoe@email.com">
+
+        <label>Phone</label>
+        <input type="text" placeholder="+92 300 1234567">
+
+        <h3>Payment Details</h3>
+        <label>Cardholder Name</label>
+        <input type="text" placeholder="John Doe">
+
+        <label>Card Number</label>
+        <input type="text" maxlength="19" placeholder="1234 5678 9012 3456">
+
+        <div class="row">
+          <div>
+            <label>Expiry</label>
+            <input type="text" placeholder="MM/YY">
+          </div>
+          <div>
+            <label>CVV</label>
+            <input type="password" maxlength="3" placeholder="•••">
+          </div>
+        </div>
+
+        <label class="checkbox">
+          <input type="checkbox"> Save card for future bookings
+        </label>
+
+        <button class="confirm-btn">Confirm Booking</button>
+      </div>
+
+      <!-- RIGHT: SUMMARY -->
+      <div class="booking-summary">
+        <h3>Your Booking Summary</h3>
+        <p><b>Hotel:</b> Makkah Clock Royal Tower, A Fairmont Hotel</p>
+        <p><b>Room Type:</b> Fairmont Room with Haram View</p>
+        <p><b>Check-in:</b> 25 Oct 2025</p>
+        <p><b>Check-out:</b> 28 Oct 2025</p>
+        <p><b>Guests:</b> 2 Adults</p>
+        <div class="total-box">
+          <p>Total (incl. taxes):</p>
+          <h2>PKR 165,000</h2>
+          <p class="free">Free cancellation before 22 Oct 2025</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIRMATION SCREEN -->
+<section class="confirmation-section" id="confirmationSection" style="display:none;">
+  <div class="confirm-box">
+    <div class="checkmark">✅</div>
+    <h2>Your booking is confirmed!</h2>
+    <p>Thank you for choosing Makkah Clock Royal Tower, A Fairmont Hotel.</p>
+    <p>You’ll receive a confirmation email shortly.</p>
+    <button onclick="location.reload()">Back to Home</button>
+  </div>
+</section>
+
+<style>
+.payment-container { max-width: 1100px; margin: 50px auto; background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 3px 10px rgba(0,0,0,.1); }
+.payment-layout { display: grid; grid-template-columns: 2fr 1.2fr; gap: 40px; }
+.payment-form input { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 6px; font-size: 15px; }
+.payment-form h3 { margin-top: 20px; color: #003580; }
+.row { display: flex; gap: 10px; }
+.checkbox { font-size: 14px; color: #333; display: flex; align-items: center; gap: 6px; margin: 10px 0 20px; }
+.confirm-btn { background: #0071c2; color: #fff; border: none; padding: 14px 25px; font-size: 16px; border-radius: 6px; cursor: pointer; transition: .2s; }
+.confirm-btn:hover { background: #005fa3; }
+
+.booking-summary { background: #f5f7fa; padding: 20px; border-radius: 8px; }
+.booking-summary h3 { color: #003580; margin-bottom: 15px; }
+.total-box { background: #fff; border: 1px solid #ddd; padding: 15px; border-radius: 6px; margin-top: 10px; }
+.total-box .free { color: green; font-size: 14px; margin-top: 8px; }
+
+/* Confirmation */
+.confirmation-section { text-align: center; padding: 100px 20px; }
+.confirm-box { background: #fff; padding: 60px 40px; display: inline-block; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,.1); }
+.confirm-box .checkmark { font-size: 60px; margin-bottom: 20px; }
+.confirm-box h2 { color: #003580; margin-bottom: 10px; }
+.confirm-box button { margin-top: 25px; background: #0071c2; color: #fff; padding: 12px 30px; border: none; border-radius: 6px; font-size: 15px; cursor: pointer; }
+.confirm-box button:hover { background: #005fa3; }
+</style>
+
+<script>
+/* When 'Book Now' is clicked → Show Payment Form */
+document.querySelectorAll('.book-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.getElementById('paymentSection').style.display = 'block';
+    window.scrollTo({ top: document.getElementById('paymentSection').offsetTop, behavior: 'smooth' });
+  });
+});
+
+/* Confirm Booking → Show Confirmation Screen */
+document.querySelector('.confirm-btn').addEventListener('click', () => {
+  document.getElementById('paymentSection').style.display = 'none';
+  document.getElementById('confirmationSection').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+
+
+  
+
+  <!-- ============ JAVASCRIPT ============ -->
+<script>
+/* Gallery Thumbnail Click */
+const mainImg = document.querySelector('.main-img');
+const thumbs = document.querySelectorAll('.thumbs img');
+thumbs.forEach(img => {
+  img.addEventListener('click', () => {
+    thumbs.forEach(i => i.classList.remove('active'));
+    img.classList.add('active');
+    mainImg.src = img.src;
+  });
+});
+
+/* Navbar Scroll Effect */
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('.navbar');
+  if (window.scrollY > 10) nav.style.background = '#003580';
+  else nav.style.background = '#003580';
+});
+
+/* Book Now Button */
+const bookButtons = document.querySelectorAll('.book-btn');
+bookButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    alert('Booking Successful! ✅ (Demo)');
+  });
+});
+</script>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <p>© 2025 Saudia Holidays</p>
+</footer>
+
+</body>
+</html>
